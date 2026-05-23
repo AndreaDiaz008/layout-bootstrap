@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio 7 - Layout Bootstrap</title>
+
+  <!-- Bootstrap 5 via CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    /* Estilos propios - siempre despues de Bootstrap */
+
+    body {
+      background-color: #f1f5f9;
+      font-family: sans-serif;
+    }
+
+    h1 { color: #1e3a8a; }
+    h2 { color: #1d4ed8; margin-top: 40px; margin-bottom: 12px; }
+
+    /* Colores para distinguir las columnas visualmente */
+    .col-demo-1 {
+      background-color: #dbeafe;
+      border: 2px solid #3b82f6;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    .col-demo-2 {
+      background-color: #d1fae5;
+      border: 2px solid #059669;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      color: #065f46;
+    }
+
+    .col-demo-3 {
+      background-color: #fef3c7;
+      border: 2px solid #d97706;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      font-weight: 600;
+      color: #92400e;
+    }
+
+    /* Resaltar el contenedor para verlo */
+    .contenedor-demo {
+      background-color: #ffffff;
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    /* Codigo visible */
+    .codigo {
+      background-color: #1e293b;
+      color: #7dd3fc;
+      padding: 20px 24px;
+      border-radius: 8px;
+      font-family: monospace;
+      font-size: 0.83rem;
+      line-height: 1.9;
+      overflow-x: auto;
+    }
+    .codigo .attr    { color: #f472b6; }
+    .codigo .string  { color: #86efac; }
+    .codigo .tag     { color: #7dd3fc; }
+    .codigo .coment  { color: #64748b; }
+
+    /* Casos de uso */
+    .caso {
+      background-color: #fff;
+      border-left: 4px solid #3b82f6;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 16px;
+    }
+    .caso h3 { color: #1e3a8a; margin: 0 0 6px; font-size: 1rem; }
+    .caso p  { margin: 0; font-size: 0.88rem; color: #475569; }
+  </style>
+</head>
+<body>
+
+  <!-- mt-3 = margin-top en Bootstrap -->
+  <div class="container mt-3">
+
+    <h1>Ejercicio 7 — Layout Bootstrap 5</h1>
+    <p class="text-secondary">Cambia el tamanio de la ventana para ver la responsividad.</p>
+
+    <!-- =============================================
+         DEMO PRINCIPAL: container + row + columnas
+    ============================================= -->
+    <h2>Demo: Grid con 3 columnas</h2>
+
+    <div class="contenedor-demo">
+
+      <!-- .row con .g-3 = gap entre columnas -->
+      <div class="row g-3">
+
+        <!-- col-12 en mobile (ocupa todo), col-md-4 en tablet/desktop -->
+        <div class="col-12 col-md-4">
+          <div class="col-demo-1">
+            Columna 1
+            <br />
+            <small>col-12 col-md-4</small>
+          </div>
+        </div>
+
+        <!-- col-6 en mobile (mitad), col-md-4 en tablet/desktop -->
+        <div class="col-6 col-md-4">
+          <div class="col-demo-2">
+            Columna 2
+            <br />
+            <small>col-6 col-md-4</small>
+          </div>
+        </div>
+
+        <!-- col-6 en mobile (mitad), col-md-4 en tablet/desktop -->
+        <div class="col-6 col-md-4">
+          <div class="col-demo-3">
+            Columna 3
+            <br />
+            <small>col-6 col-md-4</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- =============================================
+         DEMO: d-flex en la fila
+    ============================================= -->
+    <h2>Demo: Row con d-flex</h2>
+    <p class="text-secondary" style="font-size:0.88rem;">
+      Agregar <strong>d-flex</strong> a la fila activa Flexbox directamente,
+      permitiendo usar justify-content, align-items, etc.
+    </p>
+
+    <div class="contenedor-demo">
+
+      <!-- d-flex convierte la fila en un contenedor flex -->
+      <!-- justify-content-center centra las columnas horizontalmente -->
+      <!-- align-items-stretch estira todas al mismo alto -->
+      <div class="row g-3 d-flex justify-content-center align-items-stretch">
+
+        <div class="col-12 col-md-4">
+          <div class="col-demo-1" style="height:100%">
+            Columna 1
+            <br />
+            <small>con d-flex</small>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+          <div class="col-demo-2" style="height:100%">
+            Columna 2
+            <br />
+            <small>con d-flex</small>
+            <br />
+            <small>tiene mas texto para verse el stretch</small>
+          </div>
+        </div>
+
+        <div class="col-6 col-md-4">
+          <div class="col-demo-3" style="height:100%">
+            Columna 3
+            <br />
+            <small>con d-flex</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- =============================================
+         CODIGO VISIBLE
+    ============================================= -->
+    <h2>Codigo HTML</h2>
+
+    <div class="codigo">
+<span class="coment">&lt;!-- Contenedor principal con margen superior --&gt;</span><br>
+&lt;<span class="tag">div</span> <span class="attr">class</span>="<span class="string">container mt-3</span>"&gt;<br>
+<br>
+&nbsp;&nbsp;<span class="coment">&lt;!-- Fila con gap entre columnas --&gt;</span><br>
+&nbsp;&nbsp;&lt;<span class="tag">div</span> <span class="attr">class</span>="<span class="string">row g-3</span>"&gt;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="coment">&lt;!-- col-12 en mobile, col-md-4 en tablet/desktop --&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">div</span> <span class="attr">class</span>="<span class="string">col-12 col-md-4</span>"&gt;Columna 1&lt;/<span class="tag">div</span>&gt;<br>
+<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="coment">&lt;!-- col-6 ocupa la mitad en mobile --&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">div</span> <span class="attr">class</span>="<span class="string">col-6 col-md-4</span>"&gt;Columna 2&lt;/<span class="tag">div</span>&gt;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&lt;<span class="tag">div</span> <span class="attr">class</span>="<span class="string">col-6 col-md-4</span>"&gt;Columna 3&lt;/<span class="tag">div</span>&gt;<br>
+<br>
+&nbsp;&nbsp;&lt;/<span class="tag">div</span>&gt;<span class="coment">&lt;!-- /row --&gt;</span><br>
+&lt;/<span class="tag">div</span>&gt;<span class="coment">&lt;!-- /container --&gt;</span>
+    </div>
+
+    <!-- =============================================
+         CASOS DE USO
+    ============================================= -->
+    <h2>Casos de uso</h2>
+
+    <div class="caso">
+      <h3>¿Que hace col-12 col-md-4?</h3>
+      <p>Son dos clases que trabajan juntas. <strong>col-12</strong> le dice que en pantallas chicas ocupe las 12 columnas (todo el ancho). <strong>col-md-4</strong> le dice que en pantallas medianas o grandes ocupe 4 de 12 columnas (un tercio). Bootstrap aplica la mas especifica segun el tamanio de pantalla.</p>
+    </div>
+
+    <div class="caso">
+      <h3>¿Para que sirve g-3 en la fila?</h3>
+      <p><strong>g-3</strong> es la clase de Bootstrap para gap, equivalente a gap: 16px en CSS puro. Separa las columnas horizontal y verticalmente sin tener que usar margin en cada una.</p>
+    </div>
+
+    <div class="caso">
+      <h3>¿Que diferencia hay entre container y container-fluid?</h3>
+      <p><strong>container</strong> tiene un ancho maximo que varia segun el breakpoint (ej: 960px en desktop) y centra el contenido. <strong>container-fluid</strong> siempre ocupa el 100% del ancho de la pantalla sin limite.</p>
+    </div>
+
+    <div class="caso">
+      <h3>¿Por que agregar d-flex a la fila si row ya usa flexbox?</h3>
+      <p>Bootstrap ya usa flex internamente en .row, pero agregar <strong>d-flex</strong> explicitamente te permite combinar clases como justify-content-center o align-items-stretch directamente sin CSS extra. Es util cuando queres controlar la alineacion sin salir del sistema de Bootstrap.</p>
+    </div>
+
+  </div><!-- /container -->
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
